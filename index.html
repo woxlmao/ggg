@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Just Damnmn — Landing</title>
+  <meta name="description" content="A minimal, cinematic, animated single-file landing page (index.html)." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1: #0f172a;
+      --bg2: #071028;
+      --accent: #7c5cff;
+      --accent-2: #00d4ff;
+      --glass: rgba(255,255,255,0.06);
+      --glass-2: rgba(255,255,255,0.03);
+      --radius: 16px;
+      --maxw: 1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(124,92,255,0.12), transparent 6%),
+                  radial-gradient(1000px 500px at 90% 90%, rgba(0,212,255,0.06), transparent 8%),
+                  linear-gradient(180deg,var(--bg1),var(--bg2));
+      color: #e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
+      scroll-behavior:smooth;
+    }
+
+    /* Layout */
+    .wrap{max-width:var(--maxw);margin:36px auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .logo{display:flex;align-items:center;gap:12px;font-weight:700}
+    .logo .mark{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;box-shadow:0 6px 30px rgba(0,0,0,0.6);transform:skewX(-8deg)}
+    .logo .mark span{font-family:'Playfair Display';font-size:18px}
+    nav{display:flex;gap:16px;align-items:center}
+    nav a{color:rgba(230,238,248,0.75);text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px}
+    nav a:hover{background:var(--glass);color:white}
+
+    /* Hero */
+    .hero{min-height:78vh;display:grid;grid-template-columns:1fr 420px;gap:30px;align-items:center}
+    .hero-left{padding-right:20px}
+    h1{font-family:'Playfair Display';font-size: clamp(36px, 6vw, 68px);line-height:0.95;margin:0 0 12px}
+    .eyebrow{color:rgba(230,238,248,0.6);font-weight:600;letter-spacing:2px;margin-bottom:12px}
+    p.lead{margin:0 0 20px;color:rgba(230,238,248,0.8);font-size:18px}
+    .cta{display:flex;gap:12px}
+    .btn{padding:12px 18px;border-radius:12px;font-weight:700;border:0;cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));box-shadow:0 10px 30px rgba(124,92,255,0.14);color:white}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.9)}
+
+    /* Glass card */
+    .card{background:linear-gradient(180deg,var(--glass),var(--glass-2));backdrop-filter:blur(8px);border-radius:18px;padding:18px;box-shadow:0 8px 40px rgba(2,8,23,0.6)}
+    .meta{display:flex;align-items:center;gap:12px}
+    .avatar{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#fff2, #fff3);display:grid;place-items:center;font-weight:800}
+    .meta h4{margin:0;font-size:16px}
+    .meta p{margin:0;color:rgba(230,238,248,0.6);font-size:13px}
+
+    /* Blob / visual */
+    .visual{position:relative;height:420px;border-radius:18px;overflow:hidden}
+    .blob{position:absolute;inset:0;display:grid;place-items:center}
+    .blob svg{width:120%;height:120%;transform-origin:center center;opacity:0.95;filter:drop-shadow(0 20px 60px rgba(0,0,0,0.5))}
+    .floating-items{position:absolute;inset:0;pointer-events:none}
+    .dot{position:absolute;width:12px;height:12px;border-radius:50%;background:linear-gradient(90deg,var(--accent),var(--accent-2));box-shadow:0 6px 22px rgba(124,92,255,0.2)}
+
+    /* Sections */
+    section{padding:72px 0}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .feature{padding:20px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);min-height:150px}
+
+    footer{padding:40px 0;text-align:center;color:rgba(230,238,248,0.6)}
+
+    /* small screens */
+    @media (max-width:980px){
+      .wrap{padding:20px}
+      .hero{grid-template-columns:1fr;min-height:74vh}
+      .visual{height:300px}
+    }
+
+    /* Animations */
+    @keyframes floaty{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(3deg)}100%{transform:translateY(0) rotate(0)}}
+    .float{animation:floaty 6s ease-in-out infinite}
+
+    @keyframes spinSlow{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+    .spin-slow{animation:spinSlow 42s linear infinite}
+
+    .typewriter{display:inline-block;white-space:nowrap;overflow:hidden;border-right:3px solid rgba(255,255,255,0.12);animation:typing 3.2s steps(28,end) 1s 1 normal both, blink .8s step-end infinite}
+    @keyframes typing{from{width:0}to{width:100%}}
+    @keyframes blink{50%{border-color:transparent}}
+
+    /* subtle focus states */
+    a:focus,button:focus{outline:2px solid rgba(124,92,255,0.2);outline-offset:4px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">
+        <div class="mark"><span>J</span></div>
+        <div>
+          <div style="font-size:14px">Just Damnmn</div>
+          <div style="font-size:12px;color:rgba(230,238,248,0.6);margin-top:2px">Minimal · Cinematic · Fast</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="btn-ghost" style="padding:8px 12px">Contact</a>
+      </nav>
+    </header>
+
+    <main class="hero" role="main">
+      <div class="hero-left">
+        <div class="eyebrow">LAUNCHING IN STYLE</div>
+        <h1>Make people stop — <span class="typewriter">and stare.</span></h1>
+        <p class="lead">A single-file, cinematic landing page with subtle motion, glass elements and depth. Plug in your copy and go viral — or at least make your friends jealous.</p>
+
+        <div class="cta">
+          <button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get in touch</button>
+          <button class="btn btn-ghost" onclick="document.getElementById('work').scrollIntoView({behavior:'smooth'})">See work</button>
+        </div>
+
+        <div style="height:18px"></div>
+
+        <div class="card" style="margin-top:18px;max-width:520px">
+          <div class="meta">
+            <div class="avatar">JD</div>
+            <div>
+              <h4>Built for attention</h4>
+              <p>Performance-minded visuals, progressive enhancement, and handcrafted micro-interactions.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="visual card" aria-hidden="true">
+        <div class="blob spin-slow">
+          <!-- Organic blob SVG to give motion and depth -->
+          <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1">
+                <stop offset="0%" stop-color="#7c5cff" stop-opacity="0.95"/>
+                <stop offset="100%" stop-color="#00d4ff" stop-opacity="0.9"/>
+              </linearGradient>
+              <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="18" result="blur"/><feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7"/></filter>
+            </defs>
+            <g filter="url(#goo)">
+              <path d="M439 42c54 22 100 46 128 96s31 116 5 164-75 81-130 110-115 59-165 37-86-84-109-133-36-104-19-153 66-84 131-92 95 0 159 -19z" fill="url(#g1)" opacity="0.95"></path>
+              <path d="M215 460c34-28 78-36 126-27s100 36 120 73 16 92-22 111-106 6-160-12-92-56-103-95 14-46 39-50z" fill="url(#g1)" opacity="0.65"></path>
+            </g>
+          </svg>
+        </div>
+
+        <div class="floating-items">
+          <div class="dot float" style="left:14%;top:18%;animation-duration:5s"></div>
+          <div class="dot float" style="left:74%;top:26%;width:18px;height:18px;animation-duration:6.5s"></div>
+          <div class="dot float" style="left:52%;top:72%;width:10px;height:10px;animation-duration:4.2s"></div>
+          <div class="dot float" style="left:28%;top:58%;width:14px;height:14px;animation-duration:7.2s"></div>
+        </div>
+      </aside>
+    </main>
+
+    <section id="work">
+      <h3 style="font-family:'Playfair Display';font-size:24px;margin:0 0 18px">Selected Work</h3>
+      <div class="grid-3">
+        <div class="feature card">
+          <h4 style="margin-top:0">Project Nebula</h4>
+          <p style="margin:8px 0 0">A micro-interaction system for product launches. Fast, tiny, and delightful.</p>
+        </div>
+        <div class="feature card">
+          <h4 style="margin-top:0">Aurora Shop</h4>
+          <p style="margin:8px 0 0">Cinematic ecommerce storefront with adaptive animations and low overhead.</p>
+        </div>
+        <div class="feature card">
+          <h4 style="margin-top:0">Pulse Studio</h4>
+          <p style="margin:8px 0 0">Portfolio microsite that prioritizes motion and accessibility.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h3 style="font-family:'Playfair Display';font-size:24px;margin:0 0 18px">About</h3>
+      <p style="max-width:760px;color:rgba(230,238,248,0.8)">This template is intentionally small and self-contained. No frameworks, no build step — drop this <code>index.html</code> on any static host and it just works. Want it tweaked for your brand colours, fonts, or copy? Say the word.</p>
+    </section>
+
+    <section id="contact">
+      <h3 style="font-family:'Playfair Display';font-size:24px;margin:0 0 18px">Contact</h3>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+        <input id="email" placeholder="you@wherever.com" style="padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;min-width:260px">
+        <button class="btn btn-primary" onclick="submitForm()">Reach out</button>
+      </div>
+      <p id="status" style="margin-top:12px;color:rgba(230,238,248,0.6)"></p>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Just Damnmn — made with subtle motion and lots of caffeine.
+    </footer>
+  </div>
+
+  <script>
+    // Set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // tiny interaction: fake submit
+    function submitForm(){
+      const email = document.getElementById('email').value.trim();
+      const status = document.getElementById('status');
+      if(!email || !email.includes('@')){
+        status.textContent = 'Enter a valid email so I can pretend to respond ✉️';
+        return;
+      }
+      status.textContent = 'Nice — message queued (not really). Thanks! 👀';
+      // playful confetti (small)
+      for(let i=0;i<18;i++){
+        const el = document.createElement('div');
+        el.style.position='fixed';
+        el.style.left = (50 + (Math.random()-0.5)*40) + '%';
+        el.style.top = (40 + Math.random()*20) + '%';
+        el.style.width = el.style.height = (6+Math.random()*10)+'px';
+        el.style.borderRadius='2px';
+        el.style.opacity='0.95';
+        el.style.transform = 'translate(-50%, -50%) rotate('+(Math.random()*360)+'deg)';
+        el.style.background = 'linear-gradient(90deg, rgba(124,92,255,0.95), rgba(0,212,255,0.95))';
+        el.style.zIndex=9999;
+        document.body.appendChild(el);
+        (function(e){
+          const dur = 900 + Math.random()*900;
+          e.animate([
+            {transform: e.style.transform, opacity:1},
+            {transform: 'translate(-50%, 300%) rotate('+ (Math.random()*720) +'deg)', opacity:0}
+          ],{duration:dur, easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish = ()=> e.remove();
+        })(el)
+      }
+    }
+
+    // Parallax-ish on scroll for the visual blob
+    const blob = document.querySelector('.blob');
+    const hero = document.querySelector('.hero');
+    window.addEventListener('scroll',()=>{
+      const rect = hero.getBoundingClientRect();
+      const pct = Math.max(0, Math.min(1, 1 - rect.top / window.innerHeight));
+      if(blob) blob.style.transform = `translateY(${pct*18}px) rotate(${pct*6}deg)`;
+    });
+
+    // Small accessibility: reduce motion check
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if(mq.matches){
+      document.querySelectorAll('.spin-slow, .float, .typewriter').forEach(n=>n.style.animation='none');
+    }
+  </script>
+</body>
+</html>
